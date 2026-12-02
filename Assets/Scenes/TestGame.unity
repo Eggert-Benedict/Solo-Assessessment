@@ -238,8 +238,8 @@ Transform:
   m_GameObject: {fileID: 77818833}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 7.01, y: 8.76, z: 1.8437}
-  m_LocalScale: {x: 1, y: 0.85350746, z: 16.11612}
+  m_LocalPosition: {x: 7.01, y: 6.3837, z: 1.8437}
+  m_LocalScale: {x: 1, y: 0.4061842, z: 16.11612}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -437,12 +437,16 @@ MonoBehaviour:
     m_Flags: 0
   jumping: 10
   jumpCheck: 0
+  doubleJump: 0
   speed: 4.5
   tempSpeed: 0
   moveValue: {x: 0, y: 0}
   pauseState: 0
   hangChoice: 0
   inWall: 0
+  hangCheck: 0
+  currentHang: 0
+  hangCounter: 0
 --- !u!1 &486828400
 GameObject:
   m_ObjectHideFlags: 0

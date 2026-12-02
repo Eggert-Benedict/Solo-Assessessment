@@ -16,14 +16,19 @@ public class PlayerController : MonoBehaviour
     public InputAction sprintA;
     public InputAction pauseA;
     private Rigidbody rb;
+    private GameObject pause;
     public float jumping;
     public bool jumpCheck;
+    public int doubleJump;
     public float speed;
     public float tempSpeed;
     public Vector2 moveValue;
     public bool pauseState;
     public bool hangChoice = false;
     public bool inWall = false;
+    public bool hangCheck = false;
+    public bool currentHang = false;
+    public int hangCounter = 0;
     enum State
     {
         STANDING,
@@ -47,6 +52,7 @@ public class PlayerController : MonoBehaviour
         pauseA = InputSystem.actions.FindAction("Pause");
         currentState = State.STANDING;
         tempSpeed = speed;
+        pause = GameObject.Find("Sphere (1)");
 
     }
         
@@ -54,8 +60,12 @@ public class PlayerController : MonoBehaviour
     {
         if (other.gameObject.name == "floor")
         {
-            Debug.Log("floor");
             jumpCheck = true;
+            hangCheck = true;
+            doubleJump = 2;
+            if (currentHang == false) {
+                hangCounter = 1;
+            }
         }
         if (other.gameObject.CompareTag("Wall"))
         {
@@ -68,30 +78,30 @@ public class PlayerController : MonoBehaviour
     {
         if (other.gameObject.name == "floor")
         {
-            Debug.Log("no floor");
+  
             jumpCheck = false;
         }
         if (other.gameObject.CompareTag("Wall"))
         {
-            inWall = false;
+
         }
     }
     void Standing()
     {
+        currentHang = false;
         moveValue = moveA.ReadValue<Vector2>();
         if (moveValue != new Vector2 (0f,0f))
         {
             currentState = State.MOVING;
         }
         //idle anim here
-        if (jumpA.WasPressedThisFrame() && jumpCheck == true)
+        if (jumpA.WasPressedThisFrame() && (jumpCheck == true || doubleJump > 0))
         {
-            Debug.Log("Ima jump");
             currentState = State.JUMPING;
         }
         if (pauseA.WasPressedThisFrame())
         {
-            GameObject.Find("Sphere (1)").GetComponent<SphereTest>().TriggerPause();
+            pause.GetComponent<SphereTest>().TriggerPause();
         } 
     }
     void Moving()
@@ -101,7 +111,6 @@ public class PlayerController : MonoBehaviour
         {
             tempSpeed = speed;
             speed += 3.0f;
-            Debug.Log("SPRINT");
         }
         Vector2 tempVect = moveValue * (Time.unscaledDeltaTime * speed);
         if (!inWall)
@@ -110,7 +119,7 @@ public class PlayerController : MonoBehaviour
         }
         speed = tempSpeed;
         moveValue = moveA.ReadValue<Vector2>();
-        if (jumpA.WasPressedThisFrame() && jumpCheck == true)
+        if (jumpA.WasPressedThisFrame() && (jumpCheck == true || doubleJump > 0))
         {
             currentState = State.JUMPING;
         }
@@ -122,41 +131,75 @@ public class PlayerController : MonoBehaviour
         {
             if (pauseState == false)
             {
-                GameObject.Find("Sphere (1)").GetComponent<SphereTest>().TriggerPause();
+                pause.GetComponent<SphereTest>().TriggerPause();
             }
         }
     }
     void Jumping()
     {
-        Debug.Log("Weeeee!");
         rb.AddForce(Vector3.up * jumping, ForceMode.Impulse);
         if (pauseA.WasPressedThisFrame())
         {
-            GameObject.Find("Sphere (1)").GetComponent<SphereTest>().TriggerPause();
+            pause.GetComponent<SphereTest>().TriggerPause();
         }
+        doubleJump -= 1;
         jumpCheck = false;
         currentState = State.STANDING;
 
     }
 
+    public IEnumerator PauseToHang()
+    {
+        if (currentHang == true && hangCheck == true)
+        {
+            rb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationY;
+            if (jumpA.WasPressedThisFrame())
+            {
+                currentHang = false;
+                hangCheck = false;
+                rb.constraints = RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationY;
+                yield break;
+            }
+        }
+        yield break;
+    }
     void Hanging()
     {
-
-        if (jumpA.WasPressedThisFrame())
+        if (currentHang == true && hangCheck == true && hangCounter == 1)
         {
-            hangChoice = false;
+            Debug.Log("ONE");
+            Debug.Log(currentHang);
+            Debug.Log(hangCheck);
+            Debug.Log(hangCounter);
+            StartCoroutine(PauseToHang());
+        } else if (currentHang == false && hangCheck == false && hangCounter == 1)
+        {
+            Debug.Log("THREE");
+            Debug.Log(currentHang);
+            Debug.Log(hangCheck);
+            Debug.Log(hangCounter);
+            hangCounter = 0;
             jumpCheck = true;
+            hangChoice = false;
             currentState = State.JUMPING;
-
+        } else
+        {
+            Debug.Log("TWO");
+            Debug.Log(currentHang);
+            Debug.Log(hangCheck);
+            Debug.Log(hangCounter);
+            currentHang = true;
+            hangCheck = false;
+            currentState = State.STANDING;
         }
-
+ 
 
     }
     // Update is called once per frame
     void Update()
     {
 
-        if (hangChoice == true)
+        if (hangChoice == true && hangCheck == true )
         {
             currentState = State.HANGING;
         }
