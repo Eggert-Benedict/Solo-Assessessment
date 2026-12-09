@@ -3,9 +3,12 @@ using System.Collections;
 public class SphereTest : MonoBehaviour
 {
     public Rigidbody rb;
+    public GameObject player;
+    //public pauseTrigger = false;
     void Start()
     {
         rb = GetComponent<Rigidbody>();
+        player = GameObject.Find("Player");
     }
     public void TriggerPause()
     {
@@ -15,15 +18,17 @@ public class SphereTest : MonoBehaviour
     public IEnumerator PauseRoutine()
     {
         Debug.Log("Object is pausing...");
-        rb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionY;
+        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationY | RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezePositionZ;
         // This is the core of unity how to pause an object for a period o time
         yield return new WaitForSeconds(3.0f);
         Debug.Log("Object is active again!");
-        rb.constraints = RigidbodyConstraints.None;
+        rb.constraints = RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationY | RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionZ;
+
     }
 
-    void OnCollisionEnter(Collision other)
+    void Update()
     {
-        transform.position = new Vector3(-2.2f, 5.7f, -2.6f);
+        //pauseTrigger = player.GetComponent<PlayerController>
     }
+
 }

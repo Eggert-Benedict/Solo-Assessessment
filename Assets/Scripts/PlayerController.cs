@@ -58,7 +58,7 @@ public class PlayerController : MonoBehaviour
         
     void OnCollisionEnter(Collision other)
     {
-        if (other.gameObject.name == "floor")
+        if (other.gameObject.CompareTag("floorObject"))
         {
             jumpCheck = true;
             hangCheck = true;
@@ -76,7 +76,7 @@ public class PlayerController : MonoBehaviour
 
     void OnCollisionExit(Collision other)
     {
-        if (other.gameObject.name == "floor")
+        if (other.gameObject.CompareTag("floorObject"))
         {
   
             jumpCheck = false;
