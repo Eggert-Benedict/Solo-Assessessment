@@ -1,0 +1,415 @@
+using UnityEngine;
+using System.Linq;
+using System.Collections;
+using System.Collections.Generic;
+
+public class MazeGenerator : MonoBehaviour
+//https://www.bing.com/videos/riverview/relatedvideo?q=procedural+generated+maze+3d+unity+for+scratch&&mid=DB9FAC1A5233433B8150DB9FAC1A5233433B8150&churl=https%3a%2f%2fwww.youtube.com%2fchannel%2fUC_t8wVOpvTIxQvmDiEgbniQ&FORM=VRDGAR
+{
+    [SerializeField]
+    private MazeCell mazeCellPrefab;
+
+    [SerializeField]
+    private int mazeWidth;
+
+    [SerializeField]
+    private int mazeDepth;
+
+    private MazeCell[,] mazeGrid;
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    IEnumerator Start()
+    {
+        mazeGrid = new MazeCell[mazeWidth, mazeDepth];
+        for (int x = 0; x < mazeWidth; x++)
+        {
+            for (int z = 0; z < mazeDepth; z++)
+            {
+                mazeGrid[x, z] = Instantiate(mazeCellPrefab, new Vector3(x, 0, z), Quaternion.identity);
+            }
+        }
+
+        yield return GenerateMaze(null, mazeGrid[0,0]);
+    }
+
+    private IEnumerator GenerateMaze(MazeCell previousCell, MazeCell currentCell)
+    {
+        currentCell.Visit();
+        ClearWalls(previousCell, currentCell);
+
+        yield return new WaitForSeconds(0.05f);
+
+        MazeCell nextCell;
+
+        do
+        {
+            nextCell = GetNextUnvistitedCell(currentCell);
+
+
+            if (nextCell != null)
+            {
+                yield return GenerateMaze(currentCell, nextCell);
+            }
+        } while (nextCell != null);
+    }
+
+    private MazeCell GetNextUnvistitedCell(MazeCell currentCell)
+    {
+        var unvisitedCells = GetUnvisitsedCells(currentCell);
+        return unvisitedCells.OrderBy(_=> Random.Range(1, 10)).FirstOrDefault();
+    }
+
+    private IEnumerable<MazeCell> GetUnvisitsedCells(MazeCell currentCell)
+    {
+        int x = (int)currentCell.transform.position.x;
+        int z = (int)currentCell.transform.position.z;
+
+        if (x + 1 < mazeWidth)
+        {
+            var cellToRight = mazeGrid[x + 1, z];
+            if (cellToRight.IsVisited == false)
+            {
+                yield return cellToRight;
+            }
+        }
+
+        if (x - 1 >= 0)
+        {
+            var cellToLeft = mazeGrid[x - 1, z];
+            if (cellToLeft.IsVisited == false)
+            {
+                yield return cellToLeft;
+            }
+        }
+
+        if (z + 1 < mazeDepth)
+        {
+            var cellToFront = mazeGrid[x, z + 1];
+            if (cellToFront.IsVisited == false)
+            {
+                yield return cellToFront;
+            }
+        }
+
+        if (z - 1 >= 0)
+        {
+            var cellToBack = mazeGrid[x, z - 1];
+            if (cellToBack.IsVisited == false)
+            {
+                yield return cellToBack;
+            }
+        }
+    }
+
+
+
+    private void ClearWalls(MazeCell previousCell, MazeCell currentCell)
+    {
+        if (previousCell == null)
+        {
+            return;
+        }
+
+            if (previousCell.transform.position.x < currentCell.transform.position.x)
+            {
+                previousCell.ClearRight();
+                currentCell.ClearLeft();
+            for (int x = 0; x < 3; x ++)
+            {
+                int choice = Random.Range(0, 7);
+                switch (choice)
+                {
+                    case 0:
+                        {
+                            break;
+                        }
+                    case 1:
+                        {
+                            break;
+                        }
+                    case 2:
+                        {
+                            if (currentCell.transform.position.x != 19.0f)
+                            {
+                                currentCell.ClearRight();
+
+                            }
+                            break;
+                        }
+                    case 3:
+                        {
+                            if (currentCell.transform.position.z != 19.0f)
+                            {
+                                currentCell.ClearFront();
+                            }
+                            break;
+                        }
+                    case 4:
+                        {
+                            if (currentCell.transform.position.z != 0.0f)
+                            {
+                                currentCell.ClearBack();
+                            }
+                            break;
+                        }
+                    case 5:
+                    case 6:
+                        {
+                            if (currentCell.transform.position.x != 0.0f)
+                            {
+                                currentCell.ClearLeft();
+                            }
+                            if (currentCell.transform.position.x != 19.0f)
+                            {
+                                currentCell.ClearRight();
+
+                            }
+                            if (currentCell.transform.position.z != 19.0f)
+                            {
+                                currentCell.ClearFront();
+                            }
+                            if (currentCell.transform.position.z != 0.0f)
+                            {
+                                currentCell.ClearBack();
+                            }
+                            return;
+                        }
+                    case 7:
+                        {
+                            break;
+                        }
+                }
+            }
+             
+                return;
+            }
+
+            if (previousCell.transform.position.x > currentCell.transform.position.x)
+            {
+                previousCell.ClearLeft();
+                currentCell.ClearRight();
+            for (int x = 0; x < 3; x++)
+            {
+                int choice = Random.Range(0, 7);
+                switch (choice)
+                {
+                    case 0:
+                        {
+                            break;
+                        }
+                    case 1:
+                        {
+                            if (currentCell.transform.position.x != 0.0f)
+                            {
+                                currentCell.ClearLeft();
+                            }
+                   
+                            break;
+                        }
+                    case 2:
+                        {
+                            break;
+                        }
+                    case 3:
+                        {
+                            if (currentCell.transform.position.z != 19.0f)
+                            {
+                                currentCell.ClearFront();
+                            }
+                            break;
+                        }
+                    case 4:
+                        {
+                            if (currentCell.transform.position.z != 0.0f)
+                            {
+                                currentCell.ClearBack();
+                            }
+                            break;
+                        }
+                    case 5:
+                    case 6:
+                        {
+                            if (currentCell.transform.position.x != 0.0f)
+                            {
+                                currentCell.ClearLeft();
+                            }
+                            if (currentCell.transform.position.x != 19.0f)
+                            {
+                                currentCell.ClearRight();
+
+                            }
+                            if (currentCell.transform.position.z != 19.0f)
+                            {
+                                currentCell.ClearFront();
+                            }
+                            if (currentCell.transform.position.z != 0.0f)
+                            {
+                                currentCell.ClearBack();
+                            }
+                            return;
+                        }
+                    case 7:
+                        {
+                            break;
+                        }
+                }
+            }
+                return;
+            }
+
+            if (previousCell.transform.position.z < currentCell.transform.position.z)
+            {
+                previousCell.ClearFront();
+                currentCell.ClearBack();
+            for (int x = 0; x < 3; x++)
+            {
+                int choice = Random.Range(0, 7);
+                switch (choice)
+                {
+                    case 0:
+                        {
+                            break;
+                        }
+                    case 1:
+                        {
+                            if (currentCell.transform.position.x != 0.0f)
+                            {
+                                currentCell.ClearLeft();
+                            }
+                            break;
+                        }
+                    case 2:
+                        {
+                            if (currentCell.transform.position.x != 19.0f)
+                            {
+                                currentCell.ClearRight();
+
+                            }
+                            break;
+                        }
+                    case 3:
+                        {
+                            if (currentCell.transform.position.z != 19.0f)
+                            {
+                                currentCell.ClearFront();
+                            }
+                            break;
+                        }
+                    case 4:
+                        {
+                            break;
+                        }
+                    case 5:
+                    case 6:
+                        {
+                            if (currentCell.transform.position.x != 0.0f)
+                            {
+                                currentCell.ClearLeft();
+                            }
+                            if (currentCell.transform.position.x != 19.0f)
+                            {
+                                currentCell.ClearRight();
+
+                            }
+                            if (currentCell.transform.position.z != 19.0f)
+                            {
+                                currentCell.ClearFront();
+                            }
+                            if (currentCell.transform.position.z != 0.0f)
+                            {
+                                currentCell.ClearBack();
+                            }
+                            return;
+                        }
+                    case 7:
+                        {
+                            break;
+                        }
+                }
+            }
+                return;
+            }
+
+        if (previousCell.transform.position.z > currentCell.transform.position.z)
+        {
+            previousCell.ClearBack();
+            currentCell.ClearFront();
+            for (int x = 0; x < 3; x++)
+            {
+                int choice = Random.Range(0, 5);
+                switch (choice)
+                {
+                    case 0:
+                        {
+                            break;
+                        }
+                    case 1:
+                        {
+                            if (currentCell.transform.position.x != 0.0f)
+                            {
+                                currentCell.ClearLeft();
+                            }
+                            break;
+                        }
+                    case 2:
+                        {
+                            if (currentCell.transform.position.x != 19.0f)
+                            {
+                                currentCell.ClearRight();
+
+                            }
+                            break;
+                        }
+                    case 3:
+                        {
+
+                            break;
+                        }
+                    case 4:
+                        {
+                            if (currentCell.transform.position.z != 0.0f)
+                            {
+                                currentCell.ClearBack();
+                            }
+                            break;
+                        }
+                    case 5:
+                    case 6:
+                        {
+                            if (currentCell.transform.position.x != 0.0f)
+                            {
+                                currentCell.ClearLeft();
+                            }
+                            if (currentCell.transform.position.x != 19.0f)
+                            {
+                                currentCell.ClearRight();
+
+                            }
+                            if (currentCell.transform.position.z != 19.0f)
+                            {
+                                currentCell.ClearFront();
+                            }
+                            if (currentCell.transform.position.z != 0.0f)
+                            {
+                                currentCell.ClearBack();
+                            }
+                           
+                            return;
+                        }
+                    case 7:
+                        {
+                            break;
+                        }
+                }
+            }
+        }
+            return;
+        
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        
+    }
+}
