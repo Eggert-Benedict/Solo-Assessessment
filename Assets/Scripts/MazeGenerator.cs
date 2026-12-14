@@ -18,7 +18,7 @@ public class MazeGenerator : MonoBehaviour
     private MazeCell[,] mazeGrid;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    IEnumerator Start()
+    void Start()
     {
         mazeGrid = new MazeCell[mazeWidth, mazeDepth];
         for (int x = 0; x < mazeWidth; x++)
@@ -29,15 +29,13 @@ public class MazeGenerator : MonoBehaviour
             }
         }
 
-        yield return GenerateMaze(null, mazeGrid[0,0]);
+         GenerateMaze(null, mazeGrid[0,0]);
     }
 
-    private IEnumerator GenerateMaze(MazeCell previousCell, MazeCell currentCell)
+    private void GenerateMaze(MazeCell previousCell, MazeCell currentCell)
     {
         currentCell.Visit();
         ClearWalls(previousCell, currentCell);
-
-        yield return new WaitForSeconds(0.05f);
 
         MazeCell nextCell;
 
@@ -48,7 +46,7 @@ public class MazeGenerator : MonoBehaviour
 
             if (nextCell != null)
             {
-                yield return GenerateMaze(currentCell, nextCell);
+                 GenerateMaze(currentCell, nextCell);
             }
         } while (nextCell != null);
     }
@@ -114,9 +112,9 @@ public class MazeGenerator : MonoBehaviour
             {
                 previousCell.ClearRight();
                 currentCell.ClearLeft();
-            for (int x = 0; x < 3; x ++)
+            for (int x = 0; x < 2; x ++)
             {
-                int choice = Random.Range(0, 7);
+                int choice = Random.Range(0, 8);
                 switch (choice)
                 {
                     case 0:
@@ -175,7 +173,9 @@ public class MazeGenerator : MonoBehaviour
                             return;
                         }
                     case 7:
+                    case 8:
                         {
+                            currentCell.ClearLight();
                             break;
                         }
                 }
@@ -188,9 +188,9 @@ public class MazeGenerator : MonoBehaviour
             {
                 previousCell.ClearLeft();
                 currentCell.ClearRight();
-            for (int x = 0; x < 3; x++)
+            for (int x = 0; x < 2; x++)
             {
-                int choice = Random.Range(0, 7);
+                int choice = Random.Range(0, 8);
                 switch (choice)
                 {
                     case 0:
@@ -249,7 +249,9 @@ public class MazeGenerator : MonoBehaviour
                             return;
                         }
                     case 7:
+                    case 8:
                         {
+                            currentCell.ClearLight();
                             break;
                         }
                 }
@@ -261,9 +263,9 @@ public class MazeGenerator : MonoBehaviour
             {
                 previousCell.ClearFront();
                 currentCell.ClearBack();
-            for (int x = 0; x < 3; x++)
+            for (int x = 0; x < 2; x++)
             {
-                int choice = Random.Range(0, 7);
+                int choice = Random.Range(0, 8);
                 switch (choice)
                 {
                     case 0:
@@ -322,7 +324,10 @@ public class MazeGenerator : MonoBehaviour
                             return;
                         }
                     case 7:
+                    case 8:
+                        
                         {
+                            currentCell.ClearLight();
                             break;
                         }
                 }
@@ -334,9 +339,9 @@ public class MazeGenerator : MonoBehaviour
         {
             previousCell.ClearBack();
             currentCell.ClearFront();
-            for (int x = 0; x < 3; x++)
+            for (int x = 0; x < 2; x++)
             {
-                int choice = Random.Range(0, 5);
+                int choice = Random.Range(0, 8);
                 switch (choice)
                 {
                     case 0:
@@ -397,7 +402,9 @@ public class MazeGenerator : MonoBehaviour
                             return;
                         }
                     case 7:
+                    case 8:
                         {
+                            currentCell.ClearLight();
                             break;
                         }
                 }

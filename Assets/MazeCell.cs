@@ -2,6 +2,7 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
+//https://www.bing.com/videos/riverview/relatedvideo?q=procedural+generated+maze+3d+unity+for+scratch&&mid=DB9FAC1A5233433B8150DB9FAC1A5233433B8150&churl=https%3a%2f%2fwww.youtube.com%2fchannel%2fUC_t8wVOpvTIxQvmDiEgbniQ&FORM=VRDGAR
 public class MazeCell : MonoBehaviour
 {
     [SerializeField]
@@ -18,6 +19,9 @@ public class MazeCell : MonoBehaviour
 
     [SerializeField]
     private GameObject unvisitedBlock;
+
+    [SerializeField]
+    private GameObject lightBlock;
 
     public bool IsVisited { get; private set; }
 
@@ -45,5 +49,10 @@ public class MazeCell : MonoBehaviour
     public void ClearBack()
     {
         backWall.SetActive(false);
+    }
+
+    public void ClearLight()
+    {
+        lightBlock.SetActive(false);
     }
 }
