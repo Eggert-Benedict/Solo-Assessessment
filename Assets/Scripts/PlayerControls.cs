@@ -1,6 +1,8 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.InputSystem;
+
+public class PlayerControls : MonoBehaviour
 // things that helped me code this:
 //https://www.geeksforgeeks.org/c-sharp/state-machines-in-unity/
 //https://r4.vlebooks.com/EpubReader?ean=1780990582915
@@ -9,19 +11,27 @@ using UnityEngine.InputSystem;
 //https://docs.unity3d.com/Packages/com.unity.inputsystem@1.11/manual/RespondingToActions.html
 //https://discussions.unity.com/t/wasd-with-inputsystem/943982/6
 //https://www.reddit.com/r/Unity3D/comments/mdnv61/stop_every_object_except_player/?captcha=1
-public class PlayerController : MonoBehaviour
+//https://www.bing.com/videos/riverview/relatedvideo?pglt=2083&q=first+person+movement+unity&cvid=b2dad59d1eba4d1ca9ace7d6b3b016f3&gs_lcrp=EgRlZGdlKgcIABAAGPkHMgcIABAAGPkHMgYIARBFGDkyBggCEAAYQDIGCAMQABhAMgYIBBAAGEAyBggFEAAYQDIGCAYQABhAMgYIBxAAGEAyBggIEAAYQDIICAkQ6QcY_FXSAQg1NjA5ajBqN6gCALACAA&adppc=EDGEINJP&PC=ACTS&ru=%2fsearch%3fpglt%3d2083%26q%3dfirst%2bperson%2bmovement%2bunity%26cvid%3db2dad59d1eba4d1ca9ace7d6b3b016f3%26gs_lcrp%3dEgRlZGdlKgcIABAAGPkHMgcIABAAGPkHMgYIARBFGDkyBggCEAAYQDIGCAMQABhAMgYIBBAAGEAyBggFEAAYQDIGCAYQABhAMgYIBxAAGEAyBggIEAAYQDIICAkQ6QcY_FXSAQg1NjA5ajBqN6gCALACAA%26FORM%3dANNAB1%26adppc%3dEDGEINJP%26PC%3dACTS&mmscn=vwrc&mid=1612B4BF13CD900F2A911612B4BF13CD900F2A91&FORM=WRVORC&ntb=1&msockid=c09addc0f7e211f1ab4b25f4e673580c
 {
-    public InputAction moveA;
-    public InputAction jumpA;
-    public InputAction sprintA;
-    public InputAction pauseA;
+    /*    public InputAction moveA;
+        public InputAction jumpA;
+        public InputAction sprintA;
+        public InputAction pauseA; */
+    public float speed;
+    public float tempSpeed;
+
+    public Transform orientation;
+
+    float horizontalInput;
+    float verticalInput;
+
+    Vector3 moveDirection;
+
     private Rigidbody rb;
     private GameObject pause;
     public float jumping;
     public bool jumpCheck;
     public int doubleJump;
-    public float speed;
-    public float tempSpeed;
     public Vector2 moveValue;
     public bool pauseState;
     public bool hangChoice = false;
@@ -32,7 +42,7 @@ public class PlayerController : MonoBehaviour
     enum State
     {
         STANDING,
-        MOVING, 
+        MOVING,
         JUMPING,
         HANGING
     };
@@ -46,16 +56,24 @@ public class PlayerController : MonoBehaviour
 
         pauseState = false;
         rb = GetComponent<Rigidbody>();
+        rb.freezeRotation = true;
+        /*
         moveA = InputSystem.actions.FindAction("Move");
         jumpA = InputSystem.actions.FindAction("Jump");
         sprintA = InputSystem.actions.FindAction("Sprint");
-        pauseA = InputSystem.actions.FindAction("Pause");
+        pauseA = InputSystem.actions.FindAction("Pause");*/
         currentState = State.STANDING;
         tempSpeed = speed;
-        pause = GameObject.Find("Sphere (1)");
+        //pause = GameObject.Find("Sphere (1)");
 
     }
-        
+
+    private void MyInput()
+    {
+        horizontalInput = Input.GetAxisRaw("Horizontal");
+        verticalInput = Input.GetAxisRaw("Vertical");
+    }
+
     void OnCollisionEnter(Collision other)
     {
         if (other.gameObject.CompareTag("floorObject"))
@@ -63,85 +81,75 @@ public class PlayerController : MonoBehaviour
             jumpCheck = true;
             hangCheck = true;
             doubleJump = 2;
-            if (currentHang == false) {
+            if (currentHang == false)
+            {
                 hangCounter = 1;
             }
         }
-        if (other.gameObject.CompareTag("Wall"))
-        {
-
-        }
     }
-   
+
 
     void OnCollisionExit(Collision other)
     {
         if (other.gameObject.CompareTag("floorObject"))
         {
-  
+
             jumpCheck = false;
         }
-        if (other.gameObject.CompareTag("Wall"))
-        {
-
-        }
     }
+
     void Standing()
     {
         currentHang = false;
-        moveValue = moveA.ReadValue<Vector2>();
-        if (moveValue != new Vector2 (0f,0f))
+        MyInput();
+        if (Input.GetKey("w") || Input.GetKey("a") || Input.GetKey("s") || Input.GetKey("d"))
         {
             currentState = State.MOVING;
         }
         //idle anim here
-        if (jumpA.WasPressedThisFrame() && (jumpCheck == true || doubleJump > 0))
+        if (Input.GetKey("space") && jumpCheck == true)
         {
             currentState = State.JUMPING;
         }
-        if (pauseA.WasPressedThisFrame())
+        /*if (pauseA.WasPressedThisFrame())
         {
             pause.GetComponent<SphereTest>().TriggerPause();
-        } 
+        }*/
     }
     void Moving()
     {
         //https://discussions.unity.com/t/wasd-with-inputsystem/943982/6
-        if(sprintA.IsPressed())
+        if (Input.GetKey(KeyCode.LeftShift))
         {
             tempSpeed = speed;
-            speed += 3.0f;
+            speed += 2.0f;
         }
-        Vector2 tempVect = moveValue * (Time.unscaledDeltaTime * speed);
-        if (!inWall)
-        {
-            rb.AddForce(new Vector3(tempVect.x * 1.5f, 0.0f, tempVect.y * 1.5f), ForceMode.Impulse);
-        }
+        moveDirection = orientation.forward * verticalInput + orientation.right * horizontalInput;
+        rb.AddForce(moveDirection.normalized * speed * 1f, ForceMode.Force);
         speed = tempSpeed;
-        moveValue = moveA.ReadValue<Vector2>();
-        if (jumpA.WasPressedThisFrame() && (jumpCheck == true || doubleJump > 0))
+        if (Input.GetKey("space") && jumpCheck == true)
         {
             currentState = State.JUMPING;
         }
-        else if (moveValue == new Vector2(0.0f, 0.0f))
+        else if (!Input.GetKey("w") && !Input.GetKey("a") && !Input.GetKey("s") && !Input.GetKey("d"))
         {
             currentState = State.STANDING;
         }
-        if (pauseA.WasPressedThisFrame())
+        /*if (pauseA.WasPressedThisFrame())
         {
             if (pauseState == false)
             {
                 pause.GetComponent<SphereTest>().TriggerPause();
             }
-        }
+        }*/
     }
     void Jumping()
     {
         rb.AddForce(Vector3.up * jumping, ForceMode.Impulse);
-        if (pauseA.WasPressedThisFrame())
+        /*if (pauseA.WasPressedThisFrame())
         {
             pause.GetComponent<SphereTest>().TriggerPause();
-        }
+        }*/
         doubleJump -= 1;
         jumpCheck = false;
         currentState = State.STANDING;
@@ -153,7 +161,7 @@ public class PlayerController : MonoBehaviour
         if (currentHang == true && hangCheck == true)
         {
             rb.constraints = RigidbodyConstraints.FreezePositionZ | RigidbodyConstraints.FreezePositionX | RigidbodyConstraints.FreezePositionY | RigidbodyConstraints.FreezeRotationZ | RigidbodyConstraints.FreezeRotationX | RigidbodyConstraints.FreezeRotationY;
-            if (jumpA.WasPressedThisFrame())
+            if (Input.GetKey("space"))
             {
                 currentHang = false;
                 hangCheck = false;
@@ -172,7 +180,8 @@ public class PlayerController : MonoBehaviour
             Debug.Log(hangCheck);
             Debug.Log(hangCounter);
             StartCoroutine(PauseToHang());
-        } else if (currentHang == false && hangCheck == false && hangCounter == 1)
+        }
+        else if (currentHang == false && hangCheck == false && hangCounter == 1)
         {
             Debug.Log("THREE");
             Debug.Log(currentHang);
@@ -182,7 +191,8 @@ public class PlayerController : MonoBehaviour
             jumpCheck = true;
             hangChoice = false;
             currentState = State.JUMPING;
-        } else
+        }
+        else
         {
             Debug.Log("TWO");
             Debug.Log(currentHang);
@@ -192,14 +202,14 @@ public class PlayerController : MonoBehaviour
             hangCheck = false;
             currentState = State.STANDING;
         }
- 
+
 
     }
     // Update is called once per frame
     void Update()
     {
-
-        if (hangChoice == true && hangCheck == true )
+        MyInput();
+        if (hangChoice == true && hangCheck == true)
         {
             currentState = State.HANGING;
         }
@@ -218,7 +228,7 @@ public class PlayerController : MonoBehaviour
             case State.HANGING:
                 Hanging();
                 break;
-                
+
         }
     }
 }

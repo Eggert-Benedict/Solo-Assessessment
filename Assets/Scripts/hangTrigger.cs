@@ -7,9 +7,9 @@ public class hangTrigger : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            other.gameObject.GetComponent<PlayerController>().hangChoice = true;
-            other.gameObject.GetComponent<PlayerController>().currentHang = true;
-            other.gameObject.GetComponent<PlayerController>().hangCheck = true;
+            other.gameObject.GetComponent<PlayerControls>().hangChoice = true;
+            other.gameObject.GetComponent<PlayerControls>().currentHang = true;
+            other.gameObject.GetComponent<PlayerControls>().hangCheck = true;
         }
     }
 }
