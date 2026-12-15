@@ -107,8 +107,21 @@ public class MazeGenerator : MonoBehaviour
         {
             return;
         }
+        int setDec = Random.Range(0, 140);
+        if (setDec != 19)
+        {
+            currentCell.Chairs();
+        }
+        if (setDec != 40)
+        {
+            currentCell.Signs();
+        }
 
-            if (previousCell.transform.position.x < currentCell.transform.position.x)
+        if (setDec >= 60 || setDec <= 50)
+        {
+            currentCell.Pillar();
+        }
+        if (previousCell.transform.position.x < currentCell.transform.position.x)
             {
                 previousCell.ClearRight();
                 currentCell.ClearLeft();
@@ -175,6 +188,7 @@ public class MazeGenerator : MonoBehaviour
                     case 7:
                     case 8:
                         {
+                         
                             currentCell.ClearLight();
                             break;
                         }
@@ -251,6 +265,7 @@ public class MazeGenerator : MonoBehaviour
                     case 7:
                     case 8:
                         {
+                          
                             currentCell.ClearLight();
                             break;
                         }

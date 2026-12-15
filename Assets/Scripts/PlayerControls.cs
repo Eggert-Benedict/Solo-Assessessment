@@ -20,6 +20,13 @@ public class PlayerControls : MonoBehaviour
     public float speed;
     public float tempSpeed;
 
+    public float groundDrag;
+
+    public float playerHeight;
+    public LayerMask whatIsGround;
+    bool grounded;
+
+
     public Transform orientation;
 
     float horizontalInput;
@@ -208,7 +215,16 @@ public class PlayerControls : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, whatIsGround);
         MyInput();
+        if (grounded)
+        {
+            rb.linearDamping = groundDrag;
+        } else
+        {
+            rb.linearDamping = 0;
+        }
+
         if (hangChoice == true && hangCheck == true)
         {
             currentState = State.HANGING;

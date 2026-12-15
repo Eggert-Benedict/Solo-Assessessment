@@ -23,7 +23,33 @@ public class MazeCell : MonoBehaviour
     [SerializeField]
     private GameObject lightBlock;
 
+    [SerializeField]
+    private GameObject chairs;
+
+    [SerializeField]
+    private GameObject signs;
+
+    [SerializeField]
+    private GameObject pillar;
+
     public bool IsVisited { get; private set; }
+
+
+
+    public void Chairs()
+    {
+        chairs.SetActive(false);
+    }
+
+    public void Pillar()
+    {
+        pillar.SetActive(false);
+    }
+
+    public void Signs()
+    {
+        signs.SetActive(false);
+    }
 
     public void Visit()
     {
