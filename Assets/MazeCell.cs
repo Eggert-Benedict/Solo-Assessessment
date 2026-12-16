@@ -27,18 +27,62 @@ public class MazeCell : MonoBehaviour
     private GameObject chairs;
 
     [SerializeField]
+    private GameObject secondChair;
+
+    [SerializeField]
     private GameObject signs;
 
     [SerializeField]
     private GameObject pillar;
 
+    [SerializeField]
+    private GameObject collectable;
+
+    [SerializeField]
+    private GameObject wire;
+
     public bool IsVisited { get; private set; }
 
-
+    public void Collectable()
+    {
+        collectable.SetActive(false);
+    }
 
     public void Chairs()
     {
         chairs.SetActive(false);
+    }
+
+    public void ChairRotate()
+    {
+        float randomPos = Random.Range(-180, 180);
+        Quaternion newPos = Quaternion.Euler(0.0f, randomPos, 0.0f);
+        chairs.transform.rotation = newPos;
+        
+    }
+
+    public void SecondChair()
+    {
+        secondChair.SetActive(false);
+    }
+
+    public void SecondRotate()
+    {
+        float randomPos = Random.Range(-180, 180);
+        Quaternion newPos = Quaternion.Euler(0.0f, randomPos, 0.0f);
+        secondChair.transform.rotation = newPos;
+    }
+
+    public void Wire()
+    {
+        wire.SetActive(false);
+    }
+
+    public void WireRotate()
+    {
+        float randomPos = Random.Range(-180, 180);
+        Quaternion newPos = Quaternion.Euler(0.0f, randomPos, 0.0f);
+        wire.transform.rotation = newPos;
     }
 
     public void Pillar()
@@ -49,6 +93,13 @@ public class MazeCell : MonoBehaviour
     public void Signs()
     {
         signs.SetActive(false);
+    }
+
+    public void SignRotate()
+    {
+        float randomPos = Random.Range(-180, 180);
+        Quaternion newPos = Quaternion.Euler(0.0f, randomPos, 0.0f);
+        signs.transform.rotation = newPos;
     }
 
     public void Visit()

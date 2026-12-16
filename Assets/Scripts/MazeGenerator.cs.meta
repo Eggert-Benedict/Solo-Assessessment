@@ -1,2 +1,12 @@
 fileFormatVersion: 2
 guid: f9408f73c9b4cd74c8e71d53965628f1
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - mazeCellPrefab: {fileID: 8519855830974983879, guid: cefd9a53cb442f84c812d3d4ab3fc060, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

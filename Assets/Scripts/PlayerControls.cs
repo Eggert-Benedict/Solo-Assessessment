@@ -129,7 +129,7 @@ public class PlayerControls : MonoBehaviour
         if (Input.GetKey(KeyCode.LeftShift))
         {
             tempSpeed = speed;
-            speed += 2.0f;
+            speed += 1.0f;
         }
         moveDirection = orientation.forward * verticalInput + orientation.right * horizontalInput;
         rb.AddForce(moveDirection.normalized * speed * 1f, ForceMode.Force);

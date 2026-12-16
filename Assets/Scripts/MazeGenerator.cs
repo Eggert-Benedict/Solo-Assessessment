@@ -35,6 +35,58 @@ public class MazeGenerator : MonoBehaviour
     private void GenerateMaze(MazeCell previousCell, MazeCell currentCell)
     {
         currentCell.Visit();
+        int setDec = Random.Range(0, 140);
+        if (setDec != 19)
+        {
+            currentCell.Chairs();
+        } else
+        {
+            //currentCell.ChairRotate();
+            currentCell.Collectable();
+        }
+        if (setDec != 40)
+        {
+            currentCell.Signs();
+        }
+        else
+        {
+            currentCell.SignRotate();
+            currentCell.Collectable();
+        }
+
+        if (setDec != 10)
+        {
+            currentCell.SecondChair();
+        } else
+        {
+            currentCell.SecondRotate();
+        }
+
+        if (setDec != 90)
+        {
+            currentCell.Wire();
+        }
+        else
+        {
+            currentCell.WireRotate();
+        }
+
+        if (setDec >= 60 || setDec <= 50)
+        {
+            currentCell.Pillar();
+            
+        } else
+        {
+            currentCell.ClearLight();
+        }
+        if (setDec > 70)
+        {
+            currentCell.ClearLight();
+        }
+        else
+        {
+            currentCell.Collectable();
+        }
         ClearWalls(previousCell, currentCell);
 
         MazeCell nextCell;
@@ -107,20 +159,7 @@ public class MazeGenerator : MonoBehaviour
         {
             return;
         }
-        int setDec = Random.Range(0, 140);
-        if (setDec != 19)
-        {
-            currentCell.Chairs();
-        }
-        if (setDec != 40)
-        {
-            currentCell.Signs();
-        }
-
-        if (setDec >= 60 || setDec <= 50)
-        {
-            currentCell.Pillar();
-        }
+       
         if (previousCell.transform.position.x < currentCell.transform.position.x)
             {
                 previousCell.ClearRight();
