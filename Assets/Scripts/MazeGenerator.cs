@@ -44,6 +44,33 @@ public class MazeGenerator : MonoBehaviour
             //currentCell.ChairRotate();
             currentCell.Collectable();
         }
+        if (setDec > 5)
+        {
+            currentCell.RidFront();
+        } else
+        {
+            currentCell.randomGraffiti();
+        }
+        if (setDec <= 5 || setDec >= 10) {
+            currentCell.RidBack();
+        } else
+        {
+            currentCell.randomGraffiti2();
+        }
+        if (setDec <= 15 || setDec >= 20)
+        {
+            currentCell.RidLeft();
+        } else
+        {
+            currentCell.randomGraffiti3();
+        }
+        if (setDec <= 25 || setDec >= 30)
+        {
+            currentCell.RidRight();
+        } else
+        {
+            currentCell.randomGraffiti4();
+        }
         if (setDec != 40)
         {
             currentCell.Signs();
@@ -52,6 +79,11 @@ public class MazeGenerator : MonoBehaviour
         {
             currentCell.SignRotate();
             currentCell.Collectable();
+        }
+
+        if (setDec >= 80 || setDec <= 85)
+        {
+            currentCell.RidVents();
         }
 
         if (setDec != 10)
@@ -163,7 +195,9 @@ public class MazeGenerator : MonoBehaviour
         if (previousCell.transform.position.x < currentCell.transform.position.x)
             {
                 previousCell.ClearRight();
+                previousCell.RidRight();
                 currentCell.ClearLeft();
+                currentCell.RidLeft();
             for (int x = 0; x < 2; x ++)
             {
                 int choice = Random.Range(0, 8);
@@ -182,6 +216,7 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.x != 19.0f)
                             {
                                 currentCell.ClearRight();
+                                currentCell.RidRight();
 
                             }
                             break;
@@ -191,6 +226,7 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.z != 19.0f)
                             {
                                 currentCell.ClearFront();
+                                currentCell.RidFront();
                             }
                             break;
                         }
@@ -199,6 +235,7 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.z != 0.0f)
                             {
                                 currentCell.ClearBack();
+                                currentCell.RidBack();
                             }
                             break;
                         }
@@ -208,19 +245,23 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.x != 0.0f)
                             {
                                 currentCell.ClearLeft();
+                                currentCell.RidLeft();
                             }
                             if (currentCell.transform.position.x != 19.0f)
                             {
                                 currentCell.ClearRight();
+                                currentCell.RidRight();
 
                             }
                             if (currentCell.transform.position.z != 19.0f)
                             {
                                 currentCell.ClearFront();
+                                currentCell.RidFront();
                             }
                             if (currentCell.transform.position.z != 0.0f)
                             {
                                 currentCell.ClearBack();
+                                currentCell.RidBack();
                             }
                             return;
                         }
@@ -240,7 +281,9 @@ public class MazeGenerator : MonoBehaviour
             if (previousCell.transform.position.x > currentCell.transform.position.x)
             {
                 previousCell.ClearLeft();
+                previousCell.RidLeft();
                 currentCell.ClearRight();
+                currentCell.RidRight();
             for (int x = 0; x < 2; x++)
             {
                 int choice = Random.Range(0, 8);
@@ -255,6 +298,7 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.x != 0.0f)
                             {
                                 currentCell.ClearLeft();
+                                currentCell.RidLeft();
                             }
                    
                             break;
@@ -268,6 +312,7 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.z != 19.0f)
                             {
                                 currentCell.ClearFront();
+                                currentCell.RidFront();
                             }
                             break;
                         }
@@ -276,6 +321,7 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.z != 0.0f)
                             {
                                 currentCell.ClearBack();
+                                currentCell.RidBack();
                             }
                             break;
                         }
@@ -285,19 +331,23 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.x != 0.0f)
                             {
                                 currentCell.ClearLeft();
+                                currentCell.RidLeft();
                             }
                             if (currentCell.transform.position.x != 19.0f)
                             {
                                 currentCell.ClearRight();
+                                currentCell.RidRight();
 
                             }
                             if (currentCell.transform.position.z != 19.0f)
                             {
                                 currentCell.ClearFront();
+                                currentCell.RidFront();
                             }
                             if (currentCell.transform.position.z != 0.0f)
                             {
                                 currentCell.ClearBack();
+                                currentCell.RidBack();
                             }
                             return;
                         }
@@ -316,7 +366,9 @@ public class MazeGenerator : MonoBehaviour
             if (previousCell.transform.position.z < currentCell.transform.position.z)
             {
                 previousCell.ClearFront();
+                previousCell.RidFront();
                 currentCell.ClearBack();
+                currentCell.RidBack();
             for (int x = 0; x < 2; x++)
             {
                 int choice = Random.Range(0, 8);
@@ -331,6 +383,7 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.x != 0.0f)
                             {
                                 currentCell.ClearLeft();
+                                currentCell.RidLeft();
                             }
                             break;
                         }
@@ -339,6 +392,7 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.x != 19.0f)
                             {
                                 currentCell.ClearRight();
+                                currentCell.RidRight();
 
                             }
                             break;
@@ -348,6 +402,7 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.z != 19.0f)
                             {
                                 currentCell.ClearFront();
+                                currentCell.RidFront();
                             }
                             break;
                         }
@@ -361,19 +416,23 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.x != 0.0f)
                             {
                                 currentCell.ClearLeft();
+                                currentCell.RidLeft();
                             }
                             if (currentCell.transform.position.x != 19.0f)
                             {
                                 currentCell.ClearRight();
+                                currentCell.RidRight();
 
                             }
                             if (currentCell.transform.position.z != 19.0f)
                             {
                                 currentCell.ClearFront();
+                                currentCell.RidFront();
                             }
                             if (currentCell.transform.position.z != 0.0f)
                             {
                                 currentCell.ClearBack();
+                                currentCell.RidBack();
                             }
                             return;
                         }
@@ -392,7 +451,9 @@ public class MazeGenerator : MonoBehaviour
         if (previousCell.transform.position.z > currentCell.transform.position.z)
         {
             previousCell.ClearBack();
+            previousCell.RidBack();
             currentCell.ClearFront();
+            currentCell.RidFront();
             for (int x = 0; x < 2; x++)
             {
                 int choice = Random.Range(0, 8);
@@ -407,6 +468,7 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.x != 0.0f)
                             {
                                 currentCell.ClearLeft();
+                                currentCell.RidLeft();
                             }
                             break;
                         }
@@ -415,6 +477,7 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.x != 19.0f)
                             {
                                 currentCell.ClearRight();
+                                currentCell.RidRight();
 
                             }
                             break;
@@ -429,6 +492,7 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.z != 0.0f)
                             {
                                 currentCell.ClearBack();
+                                currentCell.RidBack();
                             }
                             break;
                         }
@@ -438,19 +502,23 @@ public class MazeGenerator : MonoBehaviour
                             if (currentCell.transform.position.x != 0.0f)
                             {
                                 currentCell.ClearLeft();
+                                currentCell.RidLeft();
                             }
                             if (currentCell.transform.position.x != 19.0f)
                             {
                                 currentCell.ClearRight();
+                                currentCell.RidRight();
 
                             }
                             if (currentCell.transform.position.z != 19.0f)
                             {
                                 currentCell.ClearFront();
+                                currentCell.RidFront();
                             }
                             if (currentCell.transform.position.z != 0.0f)
                             {
                                 currentCell.ClearBack();
+                                currentCell.RidBack();
                             }
                            
                             return;

@@ -41,7 +41,259 @@ public class MazeCell : MonoBehaviour
     [SerializeField]
     private GameObject wire;
 
+    [SerializeField]
+    private GameObject frontGraffiti;
+
+    [SerializeField]
+    private GameObject graffiti;
+
+    [SerializeField]
+    private GameObject graffiti2;
+
+    [SerializeField]
+    private GameObject graffiti3;
+
+    [SerializeField]
+    private GameObject graffiti4;
+
+    [SerializeField]
+    private GameObject graffiti5;
+
+    [SerializeField]
+    private GameObject graffiti6;
+    //BACKBACKBACKBACKBACK
+    [SerializeField]
+    private GameObject backGraffiti;
+
+    [SerializeField]
+    private GameObject graffiti7;
+
+    [SerializeField]
+    private GameObject graffiti8;
+
+    [SerializeField]
+    private GameObject graffiti9;
+
+    [SerializeField]
+    private GameObject graffiti10;
+
+    [SerializeField]
+    private GameObject graffiti11;
+
+    [SerializeField]
+    private GameObject graffiti12;
+
+
+    //LEFTLEFTLEFTLEFTLEFT
+    [SerializeField]
+    private GameObject leftGraffiti;
+
+    [SerializeField]
+    private GameObject graffiti13;
+
+    [SerializeField]
+    private GameObject graffiti14;
+
+    [SerializeField]
+    private GameObject graffiti15;
+
+    [SerializeField]
+    private GameObject graffiti16;
+
+    [SerializeField]
+    private GameObject graffiti17;
+
+    [SerializeField]
+    private GameObject graffiti18;
+
+
+    //RIGHTRIGHTRIGHTRIGHTRIGHT
+    [SerializeField]
+    private GameObject rightGraffiti;
+
+    [SerializeField]
+    private GameObject graffiti19;
+
+    [SerializeField]
+    private GameObject graffiti20;
+
+    [SerializeField]
+    private GameObject graffiti21;
+
+    [SerializeField]
+    private GameObject graffiti22;
+
+    [SerializeField]
+    private GameObject graffiti23;
+
+    [SerializeField]
+    private GameObject graffiti24;
+
+    //----------------------
+    [SerializeField]
+    private GameObject airDuctsFront;
+
+    [SerializeField]
+    private GameObject airDuctsBack;
+
+    [SerializeField]
+    private GameObject airDuctsLeft;
+
+    [SerializeField]
+    private GameObject airDuctsRight;
+
     public bool IsVisited { get; private set; }
+
+    public void RidVents()
+    {
+        airDuctsFront.SetActive(false);
+        airDuctsBack.SetActive(false);
+        airDuctsLeft.SetActive(false);
+        airDuctsRight.SetActive(false);
+
+    }
+    public void RidFront()
+    {
+        frontGraffiti.SetActive(false);
+        airDuctsFront.SetActive(false);
+    }
+
+    public void RidBack()
+    {
+        backGraffiti.SetActive(false);
+        airDuctsBack.SetActive(false);
+    }
+
+    public void RidLeft()
+    {
+        leftGraffiti.SetActive(false);
+        airDuctsLeft.SetActive(false);
+
+    }
+
+    public void RidRight()
+    {
+        rightGraffiti.SetActive(false);
+        airDuctsRight.SetActive(false);
+
+    }
+
+    public void randomGraffiti()
+    {
+        int randomGaf = Random.Range(0, 5);
+        if (randomGaf != 0)
+        {
+            graffiti.SetActive(false);
+        }
+        if (randomGaf != 1)
+        {
+            graffiti2.SetActive(false);
+        }
+        if (randomGaf != 2)
+        {
+            graffiti3.SetActive(false);
+        }
+        if (randomGaf != 3)
+        {
+            graffiti4.SetActive(false);
+        }
+        if (randomGaf != 4)
+        {
+            graffiti5.SetActive(false);
+        }
+        if (randomGaf != 5)
+        {
+            graffiti6.SetActive(false);
+        }
+    }
+
+    public void randomGraffiti2()
+    {
+        int randomGaf = Random.Range(0, 5);
+        if (randomGaf != 0)
+        {
+            graffiti7.SetActive(false);
+        }
+        if (randomGaf != 1)
+        {
+            graffiti8.SetActive(false);
+        }
+        if (randomGaf != 2)
+        {
+            graffiti9.SetActive(false);
+        }
+        if (randomGaf != 3)
+        {
+            graffiti10.SetActive(false);
+        }
+        if (randomGaf != 4)
+        {
+            graffiti11.SetActive(false);
+        }
+        if (randomGaf != 5)
+        {
+            graffiti12.SetActive(false);
+        }
+    }
+
+    public void randomGraffiti3()
+    {
+        int randomGaf = Random.Range(0, 5);
+        if (randomGaf != 0)
+        {
+            graffiti13.SetActive(false);
+        }
+        if (randomGaf != 1)
+        {
+            graffiti14.SetActive(false);
+        }
+        if (randomGaf != 2)
+        {
+            graffiti15.SetActive(false);
+        }
+        if (randomGaf != 3)
+        {
+            graffiti16.SetActive(false);
+        }
+        if (randomGaf != 4)
+        {
+            graffiti17.SetActive(false);
+        }
+        if (randomGaf != 5)
+        {
+            graffiti18.SetActive(false);
+        }
+    }
+
+    public void randomGraffiti4()
+    {
+        int randomGaf = Random.Range(0, 5);
+        if (randomGaf != 0)
+        {
+            graffiti19.SetActive(false);
+        }
+        if (randomGaf != 1)
+        {
+            graffiti20.SetActive(false);
+        }
+        if (randomGaf != 2)
+        {
+            graffiti21.SetActive(false);
+        }
+        if (randomGaf != 3)
+        {
+            graffiti22.SetActive(false);
+        }
+        if (randomGaf != 4)
+        {
+            graffiti23.SetActive(false);
+        }
+        if (randomGaf != 5)
+        {
+            graffiti24.SetActive(false);
+        }
+    }
+
 
     public void Collectable()
     {
