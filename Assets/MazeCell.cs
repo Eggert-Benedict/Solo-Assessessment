@@ -129,6 +129,18 @@ public class MazeCell : MonoBehaviour
     [SerializeField]
     private GameObject graffiti24;
 
+    [SerializeField]
+    private GameObject collectable1;
+
+    [SerializeField]
+    private GameObject collectable2;
+
+    [SerializeField]
+    private GameObject collectable3;
+
+    [SerializeField]
+    private GameObject collectable4;
+
     //----------------------
     [SerializeField]
     private GameObject airDuctsFront;
@@ -176,6 +188,28 @@ public class MazeCell : MonoBehaviour
         rightGraffiti.SetActive(false);
         airDuctsRight.SetActive(false);
 
+    }
+
+    public void randomCollectable()
+    {
+        int randomGaf = Random.Range(0, 3);
+        if (randomGaf != 0)
+        {
+            collectable1.SetActive(false);
+           
+        }
+        if (randomGaf != 1)
+        {
+            collectable2.SetActive(false);
+        }
+        if (randomGaf != 2)
+        {
+            collectable3.SetActive(false);
+        }
+        if (randomGaf != 3)
+        {
+            collectable4.SetActive(false);
+        }
     }
 
     public void randomGraffiti()

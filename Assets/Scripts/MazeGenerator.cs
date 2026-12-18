@@ -28,7 +28,35 @@ public class MazeGenerator : MonoBehaviour
                 mazeGrid[x, z] = Instantiate(mazeCellPrefab, new Vector3(x, 0, z), Quaternion.identity);
             }
         }
-
+        //0,19
+        //        for (int i = 0; i < 1; i += 4)
+        //      {
+        int[] randX = new int[5];
+        int[] randY = new int[5];
+        for (int counter = 0; counter < 5; counter++)
+        {
+            randX[counter] = Random.Range(0, 19);
+            randY[counter] = Random.Range(0, 19);
+        }
+            
+            for (int NX = 0; NX < 20; NX ++)
+            {
+                for (int NY = 0; NY < 20; NY ++)
+                {
+                if ((NX == randX[0] && NY == randY[0]) || (NX == randX[1] && NY == randY[1]) || (NX == randX[2] && NY == randY[2]) || (NX == randX[3] && NY == randY[3]) || (NX == randX[4] && NY == randY[4]))
+                    {
+                    mazeGrid[NX, NY].randomCollectable();
+                    mazeGrid[NX, NY].Chairs();
+                    mazeGrid[NX, NY].Signs();
+                    mazeGrid[NX, NY].Wire();
+                    mazeGrid[NX, NY].Pillar();
+                } else
+                {
+                    mazeGrid[NX, NY].Collectable();
+                }
+                }
+            }
+      //  }
          GenerateMaze(null, mazeGrid[0,0]);
     }
 
@@ -42,7 +70,7 @@ public class MazeGenerator : MonoBehaviour
         } else
         {
             //currentCell.ChairRotate();
-            currentCell.Collectable();
+            //currentCell.Collectable();
         }
         if (setDec > 5)
         {
@@ -78,7 +106,7 @@ public class MazeGenerator : MonoBehaviour
         else
         {
             currentCell.SignRotate();
-            currentCell.Collectable();
+            //currentCell.Collectable();
         }
 
         if (setDec >= 80 || setDec <= 85)
@@ -114,10 +142,6 @@ public class MazeGenerator : MonoBehaviour
         if (setDec > 70)
         {
             currentCell.ClearLight();
-        }
-        else
-        {
-            currentCell.Collectable();
         }
         ClearWalls(previousCell, currentCell);
 
