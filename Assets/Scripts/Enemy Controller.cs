@@ -1,6 +1,8 @@
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
+using UnityEngine.Rendering.Universal ;
+//using UnityEngine.Rendering.PostProcessing;
 using System.Collections;
 public class EnemyController : MonoBehaviour
 {
@@ -11,7 +13,9 @@ public class EnemyController : MonoBehaviour
     }
 
     //https://www.youtube.com/watch?v=l8ADGZTwhmk
-    [SerializeField] private GameObject Volume;
+    [SerializeField] private GameObject postProcessor;
+    [SerializeField] private Volume Volume;
+    [SerializeField] private Vignette vignette;
     [SerializeField] private Transform player;
     [SerializeField] private Transform[] patrolPoints;
     [SerializeField] private float patrolWaitTime = 0.25f;
@@ -70,6 +74,7 @@ public class EnemyController : MonoBehaviour
 
     private void Start()
     {
+        Volume = postProcessor.GetComponent<Volume>();
         GoToNextPatrolPoint();
     }
 
@@ -120,7 +125,9 @@ public class EnemyController : MonoBehaviour
                 }
             case EnemyState.Following:
                 {
-                    Volume.GetComponent<Volume>().weight = 1.0f;
+                    agent.speed = 1.25f;
+                    Volume.profile.TryGet<Vignette>(out vignette);
+                    vignette.intensity.value = 0.5f;
                     FollowPlayer();
                     if (!CanSeePlayer())
                     {
@@ -128,7 +135,8 @@ public class EnemyController : MonoBehaviour
                         if(timeSinceLostPlayer >= losePlayerTime)
                         {
                             state = EnemyState.Patrolling;
-                            Volume.GetComponent<Volume>().weight = 0.5f;
+                            vignette.intensity.value = 0.25f;
+                            agent.speed = 1.0f;
                             GoToNextPatrolPoint();
                         }
                     } else
