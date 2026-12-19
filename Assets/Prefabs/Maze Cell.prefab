@@ -3132,6 +3132,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4787451027423729379}
   - component: {fileID: 4616311491095515623}
+  - component: {fileID: 9061765278371213116}
   m_Layer: 0
   m_Name: Left Wall
   m_TagString: Untagged
@@ -3175,8 +3176,24 @@ BoxCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 3
-  m_Size: {x: 0.2, y: 1, z: 1.2}
+  m_Size: {x: 0.2, y: 1.2, z: 1.2}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!208 &9061765278371213116
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3606252705194968399}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.1, y: 0.6, z: 0.6}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &3606553159625026144
 GameObject:
   m_ObjectHideFlags: 0
@@ -3426,6 +3443,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5315012963513180034}
   - component: {fileID: 447378307900205234}
+  - component: {fileID: 1109227783282590258}
   m_Layer: 0
   m_Name: Front Wall
   m_TagString: Untagged
@@ -3471,6 +3489,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.2, y: 1, z: 1.2}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!208 &1109227783282590258
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3795426419507114525}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.1, y: 0.6, z: 0.6}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &3924786273120323925
 GameObject:
   m_ObjectHideFlags: 0
@@ -4541,6 +4575,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2937613028773331769}
   - component: {fileID: 4276201622756693160}
+  - component: {fileID: 8205913311766922735}
   m_Layer: 0
   m_Name: Back Wall
   m_TagString: Untagged
@@ -4586,6 +4621,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.2, y: 1, z: 1.2}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!208 &8205913311766922735
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4942301288518128225}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.1, y: 0.6, z: 0.6}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &4948901376158248121
 GameObject:
   m_ObjectHideFlags: 0
@@ -5500,6 +5551,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7270398262829276843}
   - component: {fileID: 1536957508079763679}
+  - component: {fileID: 1662558172350207320}
   m_Layer: 0
   m_Name: Right Wall
   m_TagString: Untagged
@@ -5545,6 +5597,22 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.2, y: 1, z: 1.2}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!208 &1662558172350207320
+NavMeshObstacle:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5894214118860997796}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Shape: 1
+  m_Extents: {x: 0.1, y: 0.6, z: 0.6}
+  m_MoveThreshold: 0.1
+  m_Carve: 1
+  m_CarveOnlyStationary: 1
+  m_Center: {x: 0, y: 0, z: 0}
+  m_TimeToStationary: 0.5
 --- !u!1 &6071311304565420729
 GameObject:
   m_ObjectHideFlags: 0
