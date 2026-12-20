@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using UnityEngine.SceneManagement;
 
 public class score : MonoBehaviour
 {
@@ -17,6 +18,10 @@ public class score : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (trackScore == 5)
+        {
+            SceneManager.LoadScene("MainMenu");
+        }
         scoreText.text = trackScore.ToString();
     }
 }

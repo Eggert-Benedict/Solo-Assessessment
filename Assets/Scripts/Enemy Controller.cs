@@ -2,6 +2,8 @@ using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal ;
+using UnityEngine.SceneManagement;
+
 //using UnityEngine.Rendering.PostProcessing;
 using System.Collections;
 public class EnemyController : MonoBehaviour
@@ -14,6 +16,14 @@ public class EnemyController : MonoBehaviour
 
     //https://www.youtube.com/watch?v=l8ADGZTwhmk
     [SerializeField] private GameObject postProcessor;
+
+    [SerializeField] private GameObject notepad;
+    [SerializeField] private GameObject recording;
+    [SerializeField] private GameObject text;
+    [SerializeField] private GameObject gameOver;
+    [SerializeField] private GameObject miniMap;
+
+
     [SerializeField] private Volume Volume;
     [SerializeField] private Vignette vignette;
     [SerializeField] private Transform player;
@@ -42,6 +52,28 @@ public class EnemyController : MonoBehaviour
         }
     }
 
+    private IEnumerator LoadGameOverScreen()
+    {
+        yield return new WaitForSeconds(3.0f);
+        Debug.Log("END");
+        SceneManager.LoadScene("EndMenu");
+    }
+
+    private void OnCollisionEnter(Collision other)
+    {
+        if (other.gameObject.CompareTag("Player"))
+        {
+            Debug.Log("TAKEN");
+            notepad.SetActive(false);
+            recording.SetActive(false);
+            text.SetActive(false);
+            gameOver.SetActive(true);
+            miniMap.SetActive(false);
+            //Time.timeScale = 0.0f;
+            StartCoroutine(LoadGameOverScreen());
+        }
+    }
+
     private IEnumerator WaitAtPatrolPoint()
     {
         isWaiting = true;
@@ -61,7 +93,7 @@ public class EnemyController : MonoBehaviour
             return;
         }
         int randomIndex = Random.Range(0, 378);
-        Debug.Log(currentPatrolIndex);
+        //Debug.Log(currentPatrolIndex);
         agent.SetDestination(patrolPoints[currentPatrolIndex].position);
         currentPatrolIndex = (randomIndex) % patrolPoints.Length;
     }
