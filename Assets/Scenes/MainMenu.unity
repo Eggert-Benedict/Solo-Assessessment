@@ -909,6 +909,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8519855830974983879, guid: cefd9a53cb442f84c812d3d4ab3fc060, type: 3}
+      propertyPath: lightBlock
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8519855830974983879, guid: cefd9a53cb442f84c812d3d4ab3fc060, type: 3}
       propertyPath: collectable
       value: 
       objectReference: {fileID: 0}
@@ -1792,7 +1796,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 547, y: -189.84}
+  m_AnchoredPosition: {x: 547, y: -271}
   m_SizeDelta: {x: 704.256, y: 594.1619}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &492515861
@@ -1935,7 +1939,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.505166, y: 0.5}
-  m_AnchoredPosition: {x: 541.49, y: -220}
+  m_AnchoredPosition: {x: 541.49, y: -301.16003}
   m_SizeDelta: {x: 350.4036, y: 166.2638}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &663835266
@@ -2311,6 +2315,7 @@ GameObject:
   - component: {fileID: 672780602}
   - component: {fileID: 672780601}
   - component: {fileID: 672780599}
+  - component: {fileID: 672780604}
   m_Layer: 0
   m_Name: Player Camera
   m_TagString: MainCamera
@@ -2448,6 +2453,20 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!114 &672780604
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 672780597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b9acf9e48989d7d4d8a552c811240f59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::menuController
+  sensitivityX: 0
+  sensitivityY: 0
 --- !u!1 &739004075
 GameObject:
   m_ObjectHideFlags: 0
@@ -2870,6 +2889,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8519855830974983879, guid: cefd9a53cb442f84c812d3d4ab3fc060, type: 3}
       propertyPath: graffiti24
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8519855830974983879, guid: cefd9a53cb442f84c812d3d4ab3fc060, type: 3}
+      propertyPath: lightBlock
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8519855830974983879, guid: cefd9a53cb442f84c812d3d4ab3fc060, type: 3}
@@ -4363,6 +4386,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 0}
     - target: {fileID: 8519855830974983879, guid: cefd9a53cb442f84c812d3d4ab3fc060, type: 3}
+      propertyPath: lightBlock
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 8519855830974983879, guid: cefd9a53cb442f84c812d3d4ab3fc060, type: 3}
       propertyPath: collectable
       value: 
       objectReference: {fileID: 0}
@@ -5478,7 +5505,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.505166, y: 0.5}
-  m_AnchoredPosition: {x: 539.8355, y: -415.88}
+  m_AnchoredPosition: {x: 539.8356, y: -497.04004}
   m_SizeDelta: {x: 366.7324, y: 166.2638}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2045427714

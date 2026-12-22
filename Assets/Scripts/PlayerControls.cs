@@ -1,6 +1,7 @@
 using UnityEngine;
 using System.Collections;
 using UnityEngine.InputSystem;
+using UnityEngine.SceneManagement;
 
 public class PlayerControls : MonoBehaviour
 // This large piece of code used several sources to help create it, these sources are linked below, and also around certain pieces of code
@@ -212,7 +213,10 @@ public class PlayerControls : MonoBehaviour
     void Update()
     {
         //The integration of raycasting and linear drag was also found in the video: https://www.youtube.com/watch?v=f473C43s8nE&source_ve_path=MjM4NTE&embeds_referring_euri=https%3A%2F%2Fwww.bing.com%2F&embeds_referring_origin=https%3A%2F%2Fwww.bing.com
-
+        if (Input.GetKey(KeyCode.Escape))
+        {
+            SceneManager.LoadScene("MainMenu");
+        }
         grounded = Physics.Raycast(transform.position, Vector3.down, playerHeight * 0.5f + 0.2f, whatIsGround);
         MyInput();
         if (grounded)
