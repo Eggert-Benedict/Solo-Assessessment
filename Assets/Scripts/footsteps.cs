@@ -2,7 +2,8 @@ using UnityEngine;
 
 public class footsteps : MonoBehaviour
 {
-    //https://discussions.unity.com/t/how-to-integrate-sound-in-animation/198424/2
+    // This script is currently unused, however it was originally written to be combine with the animator to play random footstep sounds. Instead the audio source used a seperate way of displaying audio.
+    // The original post that was used to learn how to find the audiosource component can be found there: https://discussions.unity.com/t/how-to-integrate-sound-in-animation/198424/2
     public AudioClip foot1; 
     public AudioClip foot2;
     public AudioClip foot3;

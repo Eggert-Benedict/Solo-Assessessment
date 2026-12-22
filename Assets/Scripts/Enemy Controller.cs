@@ -4,17 +4,19 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal ;
 using UnityEngine.SceneManagement;
 
-//using UnityEngine.Rendering.PostProcessing;
+//This script is adapted and learned from the tutorial: https://www.youtube.com/watch?v=l8ADGZTwhmk 
+//Any code that is not mine, I have taken measures to learn how it works and so will still be commented.
 using System.Collections;
 public class EnemyController : MonoBehaviour
 {
+    //Similarly to the playerController, this script uses Enums for a rudimentary state machine, this time with only two states.
     private enum EnemyState
     {
         Patrolling,
         Following
     }
 
-    //https://www.youtube.com/watch?v=l8ADGZTwhmk
+    //Variables that will be disabled/Changed on a GameOver
     [SerializeField] private GameObject postProcessor;
 
     [SerializeField] private GameObject notepad;
@@ -23,7 +25,7 @@ public class EnemyController : MonoBehaviour
     [SerializeField] private GameObject gameOver;
     [SerializeField] private GameObject miniMap;
 
-
+    //Chase Variables
     [SerializeField] private Volume Volume;
     [SerializeField] private Vignette vignette;
     [SerializeField] private Transform player;
@@ -42,16 +44,19 @@ public class EnemyController : MonoBehaviour
 
     private void Patrol()
     {
+        //Will only patrol if the enemy is not waiting
         if (isWaiting)
         {
             return;
         }
+        //Once it gets to the position it will wait at the PatrolPoint for the determined number of seconds.
         if(!agent.pathPending && agent.remainingDistance <= stopAtDistance)
         {
             StartCoroutine(WaitAtPatrolPoint());
         }
     }
 
+    //Once the enemy touches the player, it will wait for 3 seconds before loading the EndMenu scene
     private IEnumerator LoadGameOverScreen()
     {
         yield return new WaitForSeconds(3.0f);
@@ -61,6 +66,7 @@ public class EnemyController : MonoBehaviour
 
     private void OnCollisionEnter(Collision other)
     {
+        //This determines when the player is caught, and it disables the canvas until the scene is reloaded.
         if (other.gameObject.CompareTag("Player"))
         {
             Debug.Log("TAKEN");
@@ -69,11 +75,11 @@ public class EnemyController : MonoBehaviour
             text.SetActive(false);
             gameOver.SetActive(true);
             miniMap.SetActive(false);
-            //Time.timeScale = 0.0f;
             StartCoroutine(LoadGameOverScreen());
         }
     }
 
+    //Once the enemy arrives at a patrolPoint, it will pause for the amount of time stored in patrolWaitTime
     private IEnumerator WaitAtPatrolPoint()
     {
         isWaiting = true;
@@ -92,6 +98,7 @@ public class EnemyController : MonoBehaviour
         {
             return;
         }
+        //Will randomise which patrol point to go to, and will direct the enemy to make its way to whatever is randomised.
         int randomIndex = Random.Range(0, 378);
         //Debug.Log(currentPatrolIndex);
         agent.SetDestination(patrolPoints[currentPatrolIndex].position);
@@ -110,6 +117,7 @@ public class EnemyController : MonoBehaviour
         GoToNextPatrolPoint();
     }
 
+    //The functions that check whether the enemy can enter the chasing state
     private bool CanSeePlayer()
     {
         return IsFacingPlayer() && HasClearPathToPlayer();
@@ -139,7 +147,7 @@ public class EnemyController : MonoBehaviour
     }
 
 
-    // Update is called once per frame
+
     void Update()
     {
         var distanceToPlayer = Vector3.Distance(player.position, transform.position);
@@ -157,12 +165,18 @@ public class EnemyController : MonoBehaviour
                 }
             case EnemyState.Following:
                 {
+                    //Speeds up enemy when chasing
                     agent.speed = 1.25f;
+                    //Sources that supported the learning of the code to set a Vignette
+                    //https://docs.unity3d.com/Packages/com.unity.render-pipelines.high-definition@10.0/manual/Volumes-API.html
+                    //https://stackoverflow.com/questions/72741478/how-to-access-things-in-postproccessing-from-scripts
+                    //When chasing, the post processing has a vignette applied
                     Volume.profile.TryGet<Vignette>(out vignette);
                     vignette.intensity.value = 0.5f;
                     FollowPlayer();
                     if (!CanSeePlayer())
                     {
+                        //Counts down the amount of time needed for the enemy to lose sight, once it meets that time, it returns to patroling.
                         timeSinceLostPlayer += Time.deltaTime;
                         if(timeSinceLostPlayer >= losePlayerTime)
                         {

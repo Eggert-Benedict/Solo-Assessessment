@@ -20,7 +20,7 @@ public class score : MonoBehaviour
     {
         if (trackScore == 5)
         {
-            SceneManager.LoadScene("MainMenu");
+            SceneManager.LoadScene("WinMenu");
         }
         scoreText.text = trackScore.ToString();
     }

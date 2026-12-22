@@ -2,9 +2,11 @@ using UnityEngine;
 using System.Collections;
 using System.Collections.Generic;
 
-//https://www.bing.com/videos/riverview/relatedvideo?q=procedural+generated+maze+3d+unity+for+scratch&&mid=DB9FAC1A5233433B8150DB9FAC1A5233433B8150&churl=https%3a%2f%2fwww.youtube.com%2fchannel%2fUC_t8wVOpvTIxQvmDiEgbniQ&FORM=VRDGAR
+/* The basis of this code comes from the video https://www.youtube.com/watch?v=_aeYq5BmDMg- however significant expansions have been made due to the nature of the maze
+*/
 public class MazeCell : MonoBehaviour
 {
+    //This script has the most serialized fields as each GameObject must be assigned in the inspector so that SetActive() correctly works
     [SerializeField]
     private GameObject leftWall;
 
@@ -156,6 +158,11 @@ public class MazeCell : MonoBehaviour
 
     public bool IsVisited { get; private set; }
 
+
+    //Each of the mazeCell function's have a gameObject they're assigned to and a function they carry out, either to disable parts of the prefab,
+    //disable the collectables or randomly rotate the gameObjects.
+
+
     public void RidVents()
     {
         airDuctsFront.SetActive(false);
@@ -164,6 +171,8 @@ public class MazeCell : MonoBehaviour
         airDuctsRight.SetActive(false);
 
     }
+
+    //The "rid" functions are an example of functions that disable gameObjects by setting their SetActive() bool to false. 
     public void RidFront()
     {
         frontGraffiti.SetActive(false);
@@ -189,6 +198,9 @@ public class MazeCell : MonoBehaviour
         airDuctsRight.SetActive(false);
 
     }
+
+    //The functions with the prefix "random" are used to generate a random number between zero and four, and depending on the number it disables all collectables
+    //other than the one associated with the generated number.
 
     public void randomCollectable()
     {
@@ -299,6 +311,9 @@ public class MazeCell : MonoBehaviour
         }
     }
 
+    //The randomGraffiti functions 1-4 are each associated with a wall of the prefab
+   
+
     public void randomGraffiti4()
     {
         int randomGaf = Random.Range(0, 5);
@@ -339,6 +354,9 @@ public class MazeCell : MonoBehaviour
         chairs.SetActive(false);
     }
 
+
+    //This is an example of the final type of function found in "MazeCell"- it generates a random number between -180 and 180 and creates a Quaternion based on this
+    // random number- and assigns the transform component to the quaternion.
     public void ChairRotate()
     {
         float randomPos = Random.Range(-180, 180);
